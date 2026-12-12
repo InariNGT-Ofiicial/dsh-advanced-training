@@ -15,6 +15,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join, PY_DIR, PREP_SCRIPTS, needsSv } from './config.js';
+import { prepareSemantic, readSemantic } from '../../../../../src/gsv-semantic.js';
 import { pythonEnv, runOnce, spawnJob, artifactsOf, artifactsOk } from './execution.js';
 
 /** 预处理产物（相对 opt_dir），用于自证与重置 */
@@ -96,7 +97,7 @@ function prepEnv(cfg, { stage, listFile, wavDir, gpu = '0' }) {
 /**
  * 跑一步预处理。
  * 产物自证 + 单 part 合并：上游 webui 是多进程按 part 分摊再合并，
- * 我们固定 all_parts=1，所以要把 `-0` 文件改名成合并后的正式名（s1 训练读正式名）。
+ * 我们固定 all_parts=1，文本分片改名，语义分片校验后补表头。
  */
 export async function runPrepStage(cfg, { stage, listFile, wavDir, gpu = '0', timeoutMs }) {
   const script = PREP_SCRIPTS[stage];
@@ -109,13 +110,18 @@ export async function runPrepStage(cfg, { stage, listFile, wavDir, gpu = '0', ti
   const env = pythonEnv(cfg.gsvEnv, prepEnv(cfg, { stage, listFile, wavDir, gpu }));
   const args = ['-s', script];
 
-  const r = await runOnce({
+  const run = () => runOnce({
     cmd: cfg.gsvEnv,
     args,
     cwd: cfg.gsvDir,                 // ★ 必须
     env,
     timeoutMs: timeoutMs ?? cfg.timeoutMs,
   });
+
+  const r = stage === 'semantic'
+    ? await prepareSemantic(join(cfg.expDir, PREP_ARTIFACTS.semanticPart),
+        join(cfg.expDir, PREP_ARTIFACTS.semantic), run)
+    : await run();
 
   // 合并单 part 产物
   const mergeOne = (partName, finalName) => {
@@ -130,14 +136,14 @@ export async function runPrepStage(cfg, { stage, listFile, wavDir, gpu = '0', ti
   let produced = [];
   let merged = null;
   if (stage === 'text') {
-    merged = mergeOne(PREP_ARTIFACTS.textPart, PREP_ARTIFACTS.text);
+    merged = r.ok && mergeOne(PREP_ARTIFACTS.textPart, PREP_ARTIFACTS.text);
     produced = [join(cfg.expDir, PREP_ARTIFACTS.text)];
   } else if (stage === 'hubert') {
     produced = [join(cfg.expDir, PREP_ARTIFACTS.hubert), join(cfg.expDir, PREP_ARTIFACTS.wav32k)];
   } else if (stage === 'sv') {
     produced = [join(cfg.expDir, PREP_ARTIFACTS.sv)];
   } else {
-    merged = mergeOne(PREP_ARTIFACTS.semanticPart, PREP_ARTIFACTS.semantic);
+    merged = r.ok;
     produced = [join(cfg.expDir, PREP_ARTIFACTS.semantic)];
   }
 
@@ -155,7 +161,8 @@ export async function runPrepStage(cfg, { stage, listFile, wavDir, gpu = '0', ti
   }
 
   return {
-    ok: r.exitCode === 0 && hasArtifact,
+    ok: r.ok && merged !== false && hasArtifact,
+    semanticRows: r.semanticRows,
     stage,
     exitCode: r.exitCode,
     ms: r.ms,
@@ -341,6 +348,13 @@ export function preflight(cfg, { phase }) {
     for (const [f, label] of need) {
       const p = join(cfg.expDir, f);
       if (!existsSync(p)) problems.push(`${label} 缺失: ${p}`);
+    }
+    const semantic = join(cfg.expDir, PREP_ARTIFACTS.semantic);
+    if (existsSync(join(cfg.expDir, PREP_ARTIFACTS.semanticPart))) {
+      problems.push('存在未合并的语义分片，请检查上一次预处理结果');
+    }
+    if (existsSync(semantic)) {
+      try { readSemantic(semantic); } catch (err) { problems.push(err.message); }
     }
     const needDirs = [PREP_ARTIFACTS.hubert, PREP_ARTIFACTS.wav32k];
     // ★ Pro 版本必须有 7-sv_cn：缺了 data_utils 会把 spec/ssl/wav 一起换成全零继续训，

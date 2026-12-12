@@ -1,0 +1,2 @@
+# Runtime snapshots must match the SHA-256 bytes in vendor/manifest.json on every OS.
+vendor/** -text

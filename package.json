@@ -30,7 +30,7 @@
     }
   },
   "scripts": {
-    "test": "node test/smoke.mjs && node test/integration.mjs && node test/rvc.mjs && node test/rvc-process-tree.mjs && node test/rvc-resume.mjs && node test/applio.mjs",
+    "test": "node test/smoke.mjs && node test/integration.mjs && node test/semantic.mjs && node test/rvc.mjs && node test/rvc-process-tree.mjs && node test/rvc-resume.mjs && node test/applio.mjs",
     "test:local": "node test/local-pipeline.mjs",
     "test:rvc:local": "node test/rvc-local.mjs",
     "test:applio:local": "node test/applio-local.mjs"

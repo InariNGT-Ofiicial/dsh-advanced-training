@@ -5,7 +5,7 @@
     {
       "id": "ddsp-pipeline",
       "repository": "https://github.com/InariNGT-Ofiicial/dsh-train-pipeline",
-      "commit": "81a55fbb6522f3e0313c07a4f52a964958d205be",
+      "commit": "e93d032d4c4b1a40beab4455642b880203f9cbaa",
       "files": [
         {
           "path": "LICENSE",
@@ -13,7 +13,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "e4db7932f09d804c7d9c3456d3462141012fe70462ff091c670070d62bc3287c"
+          "sha256": "5575201a8d6e53df830d76c33062e3875d576887309910d116cdd561e7771e3f"
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
@@ -53,7 +53,7 @@
         },
         {
           "path": "py/build_dataset.py",
-          "sha256": "fd429d7a864c7576807f26aa7cf7304ad2e37ed701a1da5f263ac17be7e0bd1e"
+          "sha256": "162e2ff35947444f6d4840ae2f604c24d566f5e3320c3ba99223a864d798f93b"
         },
         {
           "path": "py/cxdec.py",
@@ -93,7 +93,7 @@
         },
         {
           "path": "src/index.js",
-          "sha256": "db8c7e5b71c549421d00ed1626f211d32e5849df10ecfd78d99d5cddb5f49f35"
+          "sha256": "7bc2257424144266738492a1a58f881465a57203567c89c1e1f22d72053a6d05"
         },
         {
           "path": "src/net.js",
@@ -101,7 +101,7 @@
         },
         {
           "path": "src/sources/galgame.js",
-          "sha256": "9feabee7e284da7e9d8c14e3f1e2a4bcf6f9064eb4b5a41ab6e2137b00c0a9fa"
+          "sha256": "43233f64dc9c6c6160d43adcb42c98c3aafb8b0a385a2cc853eb96ca08dff5f1"
         },
         {
           "path": "src/sources/index.js",
@@ -109,7 +109,7 @@
         },
         {
           "path": "src/sources/media.js",
-          "sha256": "bd4748bf1a5027f38a42802a39bb9c52163f99b153ce5b60720f3859796a186e"
+          "sha256": "617d5b3cdef754f26503c3eae0863912d2dd2f60f6cd89a68056c950f02bc168"
         },
         {
           "path": "src/stages.js",
@@ -198,7 +198,9 @@
         },
         {
           "path": "plugins/tts-train-pipeline/src/gsv.js",
-          "sha256": "c1401f36e0024fd6fbd0ebd8497ee94123486a500a41a950dc5c5c0da2427eca"
+          "sha256": "c1401f36e0024fd6fbd0ebd8497ee94123486a500a41a950dc5c5c0da2427eca",
+          "patchedSha256": "472acc84ddb9f352b988d78753a96e67a6c4236970ddc67a14520a74f71598d4",
+          "patch": "Use src/gsv-semantic.js to publish headered TSV files after successful extraction and validate them before training."
         },
         {
           "path": "plugins/tts-train-pipeline/src/index.js",
