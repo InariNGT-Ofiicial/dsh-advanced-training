@@ -246,4 +246,4 @@ python scripts/train/launch_train.py --exp myvoice --data E:/AI-RVC/dataset/myvo
 
 ## 许可
 
-代码 MIT。上游 RVC 亦为 MIT。权重、音频、角色不在此授权范围内，详见 [LICENSE](LICENSE)。
+本项目的原创代码和配套文档采用 [MIT 许可证](LICENSE)。上游 RVC、模型权重、音频和角色的使用范围见[第三方组件与素材说明](NOTICE.md)。

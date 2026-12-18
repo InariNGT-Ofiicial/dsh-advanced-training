@@ -128,19 +128,27 @@
     {
       "id": "anime-voice",
       "repository": "https://github.com/InariNGT-Ofiicial/dsh-anime-voice",
-      "commit": "ace605e5c8ae845f3bda66d3ff1bb59606e4f41e",
+      "commit": "55b791f6463759a63beba9724f6e85e0c03279c8",
       "files": [
         {
+          "path": "LICENSE",
+          "sha256": "c26f076f0d838a116145ac4608cb5e1968c4ae71e096fb0ee517abd1db6a8206"
+        },
+        {
           "path": "README.md",
-          "sha256": "4580d492c4f21a8f3e655d1e32381fa92e76d92f9b62786d75a61413fe815fe4"
+          "sha256": "6ac29ed575de900d1e604fdbc518fef990916ebe039403fc47720a1a1e7e6336"
+        },
+        {
+          "path": "plugins/tts-train-pipeline/LICENSE",
+          "sha256": "c26f076f0d838a116145ac4608cb5e1968c4ae71e096fb0ee517abd1db6a8206"
         },
         {
           "path": "plugins/tts-train-pipeline/README.md",
-          "sha256": "c0cd29686a784c88b195134a1a493bf88bc446d94e3b257c1e83b92613255e98"
+          "sha256": "2db19e6fe41f0e999cdeb8ed61938847ce93d47da9a1c2274cd4d56ea594f127"
         },
         {
           "path": "plugins/tts-train-pipeline/package.json",
-          "sha256": "6dfc7f459a6fb9bf54acddac74d36d7125408ba79e63890437b34435830b38dd"
+          "sha256": "14c943f9d6c7614ba0b275ed7293e0bd4efc7d99af5b14e46ddc60eb9ae0471c"
         },
         {
           "path": "plugins/tts-train-pipeline/py/asr_label.py",
@@ -321,15 +329,19 @@
     {
       "id": "rvc-voice-kit",
       "repository": "https://github.com/InariNGT-Ofiicial/rvc-voice-kit",
-      "commit": "6134032d160336e9a425450382529cec98585d38",
+      "commit": "ae4c0e2fa9f6bbb7d1c2697da38c539bb88295da",
       "files": [
         {
           "path": "LICENSE",
-          "sha256": "cf6e1c2997730a03108ffa2e3fa5d3a41d152d6092c741eb72131c5774c263e6"
+          "sha256": "2c3ea582cc02e865067333565d02138a225ead0b925e983e4f5c059cd1a56854"
+        },
+        {
+          "path": "NOTICE.md",
+          "sha256": "4b5e7dc536a22e79e4cbf46799121593aaf956e78a7c202d561842d64aa2d256"
         },
         {
           "path": "README.md",
-          "sha256": "0f6fe50076a96f8a445272570757fd0798ce112a4ad6fbcaa80709429e3086c0"
+          "sha256": "13806964c7b535acd16865dd68e8e521d016162de540e087820a6488eb4579a9"
         },
         {
           "path": "rvcx/__init__.py",

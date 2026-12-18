@@ -29,9 +29,9 @@ for name, src, url in [
         if name == 'ddsp-pipeline':
             keep = rel.startswith(('src/', 'py/', 'docs/', 'materials/')) or rel in ['package.json', 'README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']
         elif name == 'anime-voice':
-            keep = rel.startswith(('skills/anime-voice-line-extractor/scripts/', 'skills/anime-voice-clone-training/scripts/', 'plugins/tts-train-pipeline/src/', 'plugins/tts-train-pipeline/py/')) or rel in ['README.md', 'requirements-analysis.txt', 'plugins/tts-train-pipeline/package.json', 'plugins/tts-train-pipeline/README.md']
+            keep = rel.startswith(('skills/anime-voice-line-extractor/scripts/', 'skills/anime-voice-clone-training/scripts/', 'plugins/tts-train-pipeline/src/', 'plugins/tts-train-pipeline/py/')) or rel in ['LICENSE', 'README.md', 'requirements-analysis.txt', 'plugins/tts-train-pipeline/LICENSE', 'plugins/tts-train-pipeline/package.json', 'plugins/tts-train-pipeline/README.md']
         else:
-            keep = rel in ['rvcx/__init__.py', 'rvcx/paths.py', 'rvcx/voice.py', 'scripts/train/p1_run.py', 'README.md', 'LICENSE']
+            keep = rel in ['rvcx/__init__.py', 'rvcx/paths.py', 'rvcx/voice.py', 'scripts/train/p1_run.py', 'README.md', 'LICENSE', 'NOTICE.md']
         if not keep or rel.endswith(('.pyc', '.wav', '.mp3', '.pth', '.ckpt')):
             continue
         data = git('show', f'HEAD:{rel}')

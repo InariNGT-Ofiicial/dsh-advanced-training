@@ -20,7 +20,7 @@
     "rvc",
     "applio"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=18"
   },

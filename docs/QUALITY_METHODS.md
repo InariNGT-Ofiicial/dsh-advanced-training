@@ -87,4 +87,4 @@ npm test                         # 4 个工具契约 + 3 个 py 脚本语法
 
 ## License
 
-UNLICENSED。参见各上游仓库的许可说明；本插件不授予再分发权。
+本插件的原创代码和配套文档采用 [MIT 许可证](../LICENSE)。外部工具、模型和评测素材的使用范围见[第三方说明](../THIRD_PARTY_NOTICES.md)。

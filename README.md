@@ -128,4 +128,4 @@ npm run test:rvc:local
 
 ## License
 
-主插件仍为 UNLICENSED。内置来源保留各自声明，本次整合不改变许可，也不将代码许可扩展到模型或素材。
+主插件的原创代码和配套文档采用 [MIT 许可证](LICENSE)。内置组件、外部引擎和依赖的许可见[第三方说明](THIRD_PARTY_NOTICES.md)。数据集、模型权重和影音素材需另行取得授权。
