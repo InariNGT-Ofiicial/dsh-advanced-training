@@ -5,6 +5,39 @@ import hashlib
 import json
 import subprocess
 
+
+def patch_gsv(data):
+    """Keep the semantic TSV fix when refreshing the upstream GSV snapshot."""
+    code = data.decode('utf-8').replace('\r\n', '\n')
+    changes = [
+        ("import { pythonEnv,", "import { prepareSemantic, readSemantic } from '../../../../../src/gsv-semantic.js';\nimport { pythonEnv,"),
+        ("所以要把 `-0` 文件改名成合并后的正式名（s1 训练读正式名）。", "文本分片改名，语义分片校验后补表头。"),
+        ("const r = await runOnce({\n    cmd: cfg.gsvEnv,\n    args,", "const run = () => runOnce({\n    cmd: cfg.gsvEnv,\n    args,"),
+        ("  // 合并单 part 产物", """  const r = stage === 'semantic'
+    ? await prepareSemantic(join(cfg.expDir, PREP_ARTIFACTS.semanticPart),
+        join(cfg.expDir, PREP_ARTIFACTS.semantic), run)
+    : await run();
+
+  // 合并单 part 产物"""),
+        ("merged = mergeOne(PREP_ARTIFACTS.textPart,", "merged = r.ok && mergeOne(PREP_ARTIFACTS.textPart,"),
+        ("merged = mergeOne(PREP_ARTIFACTS.semanticPart, PREP_ARTIFACTS.semantic);", "merged = r.ok;"),
+        ("ok: r.exitCode === 0 && hasArtifact,", "ok: r.ok && merged !== false && hasArtifact,\n    semanticRows: r.semanticRows,"),
+        ("    const needDirs =", """    const semantic = join(cfg.expDir, PREP_ARTIFACTS.semantic);
+    if (existsSync(join(cfg.expDir, PREP_ARTIFACTS.semanticPart))) {
+      problems.push('存在未合并的语义分片，请检查上一次预处理结果');
+    }
+    if (existsSync(semantic)) {
+      try { readSemantic(semantic); } catch (err) { problems.push(err.message); }
+    }
+    const needDirs ="""),
+    ]
+    for before, after in changes:
+        if code.count(before) != 1:
+            raise RuntimeError('Upstream gsv.js changed; review semantic table handling')
+        code = code.replace(before, after)
+    return code.encode('utf-8')
+
+
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--ddsp', required=True, type=Path)
 ap.add_argument('--anime', required=True, type=Path)
@@ -38,6 +71,10 @@ for name, src, url in [
         dst = root / 'vendor' / name / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         record = {'path': rel, 'sha256': hashlib.sha256(data).hexdigest()}
+        if name == 'anime-voice' and rel == 'plugins/tts-train-pipeline/src/gsv.js':
+            data = patch_gsv(data)
+            record['patchedSha256'] = hashlib.sha256(data).hexdigest()
+            record['patch'] = 'Use src/gsv-semantic.js to publish headered TSV files after successful extraction and validate them before training.'
         if name == 'anime-voice' and rel == 'plugins/tts-train-pipeline/py/scan_corpus.py':
             text = data.decode('utf-8')
             needle = '            src = ""\n            if isinstance(v, str) and v:'
